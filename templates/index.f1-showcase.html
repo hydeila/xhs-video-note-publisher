@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1440" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Noto Sans SC Local";
+        src: url("assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      :root {
+        --ink: #080b14;
+        --navy: #060b22;
+        --blue: #1226c9;
+        --red: #e10600;
+        --bull-red: #ed1a2b;
+        --yellow: #feed01;
+        --paper: #f4f6fa;
+        --white: #ffffff;
+        --grey: #9aa3b8;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1440px; overflow: hidden;
+        background: #05070f;
+        font-family: "Noto Sans SC Local", "Noto Sans SC", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative; width: 1080px; height: 1440px; overflow: hidden;
+        color: var(--white);
+      }
+      img { display: block; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .wipe { position: absolute; left: -25%; top: -5%; width: 150%; height: 110%; z-index: 60; }
+
+      /* ============================================================ SCENE 1 */
+      #s1 { background: #050817; }
+      #s1-bg {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(120% 80% at 78% 6%, rgba(35, 58, 190, 0.55) 0%, rgba(5, 8, 23, 0) 55%),
+          radial-gradient(90% 60% at 8% 96%, rgba(225, 6, 0, 0.34) 0%, rgba(5, 8, 23, 0) 60%),
+          linear-gradient(180deg, #070b1f 0%, #04060f 100%);
+      }
+      #s1-grid {
+        position: absolute; inset: 0; opacity: 0.16;
+        background: repeating-linear-gradient(115deg, rgba(255,255,255,0.0) 0 38px, rgba(255,255,255,0.35) 38px 40px);
+        mask-image: linear-gradient(180deg, rgba(0,0,0,0.0) 0%, #000 30%, rgba(0,0,0,0.15) 78%, transparent 100%);
+      }
+      #s1-glow-red {
+        position: absolute; width: 780px; height: 780px; left: -300px; bottom: -360px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(237, 26, 43, 0.55) 0%, rgba(237, 26, 43, 0) 68%);
+        filter: blur(10px);
+      }
+      #s1-glow-yellow {
+        position: absolute; width: 560px; height: 560px; right: -220px; top: -200px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(254, 237, 1, 0.28) 0%, rgba(254, 237, 1, 0) 68%);
+      }
+      .speed-line {
+        position: absolute; height: 3px; border-radius: 3px;
+        background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.75), rgba(255,255,255,0));
+        opacity: 0.5;
+      }
+      .sl1 { top: 250px; width: 420px; left: -420px; }
+      .sl2 { top: 470px; width: 300px; left: -300px; opacity: 0.35; }
+      .sl3 { top: 690px; width: 520px; left: -520px; background: linear-gradient(90deg, rgba(254,237,1,0), rgba(254,237,1,0.9), rgba(254,237,1,0)); }
+      .sl4 { top: 1180px; width: 460px; left: -460px; opacity: 0.35; }
+      .sl5 { top: 1320px; width: 620px; left: -620px; background: linear-gradient(90deg, rgba(237,26,43,0), rgba(237,26,43,0.9), rgba(237,26,43,0)); }
+
+      #s1-top {
+        position: absolute; left: 84px; top: 86px; display: flex; align-items: center; gap: 16px;
+        font-size: 28px; font-weight: 700; letter-spacing: 0.14em; color: #dfe5f5;
+      }
+      #s1-top .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 18px rgba(254,237,1,0.9); }
+      #s1-top .sep { color: rgba(255,255,255,0.35); }
+      #s1-top .en { font-family: "Oswald", sans-serif; letter-spacing: 0.1em; font-weight: 600; }
+
+      #s1-scale {
+        position: absolute; left: 74px; top: 146px;
+        font-family: "Oswald", "Archivo Black", sans-serif; font-weight: 700;
+        font-size: 286px; line-height: 0.86; letter-spacing: -0.015em; color: var(--yellow);
+        text-shadow: 0 6px 0 rgba(0,0,0,0.28);
+      }
+      #s1-scale-shadow {
+        position: absolute; left: 88px; top: 160px;
+        font-family: "Oswald", "Archivo Black", sans-serif; font-weight: 700;
+        font-size: 286px; line-height: 0.86; letter-spacing: -0.015em; color: transparent;
+        -webkit-text-stroke: 3px rgba(237, 26, 43, 0.55);
+      }
+      #s1-title {
+        position: absolute; left: 80px; top: 422px;
+        font-size: 134px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.0; color: #ffffff;
+      }
+      #s1-title .rb {
+        font-family: "Oswald", "Archivo Black", sans-serif; font-weight: 700; letter-spacing: 0.01em;
+        color: var(--yellow); margin-left: 10px;
+      }
+      #s1-sub {
+        position: absolute; left: 84px; top: 588px; display: flex; align-items: center; gap: 14px;
+        font-size: 46px; font-weight: 700; color: #e8ecf8; letter-spacing: 0.01em;
+      }
+      #s1-sub .num {
+        display: inline-flex; align-items: center; justify-content: center;
+        background: var(--red); color: #fff; border-radius: 12px; padding: 0 16px 2px;
+        font-family: "Oswald", sans-serif; font-size: 52px; font-weight: 700; line-height: 1.25;
+      }
+      #s1-card {
+        position: absolute; left: 36px; top: 728px; width: 1008px; height: 470px;
+        border-radius: 30px; overflow: hidden; background: var(--yellow);
+        box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(254, 237, 1, 0.35);
+      }
+      #s1-card img { width: 100%; height: 100%; object-fit: cover; }
+      #s1-sheen {
+        position: absolute; top: -20%; left: 0; width: 36%; height: 140%;
+        background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-18deg) translateX(-320%);
+      }
+      #s1-foot {
+        position: absolute; left: 84px; top: 1246px; right: 84px;
+        display: flex; align-items: center; gap: 18px;
+        font-size: 32px; font-weight: 600; color: #c3cade; letter-spacing: 0.04em;
+      }
+      #s1-foot i { flex: 1; height: 1px; background: rgba(255,255,255,0.22); }
+      #s1-foot b { color: var(--yellow); font-weight: 700; }
+
+      /* ============================================================ SCENE 2 */
+      #s2 { background: linear-gradient(180deg, #f7f8fb 0%, #eef1f6 100%); color: #0b0d17; }
+      #s2-accent { position: absolute; left: 0; top: 0; width: 28px; height: 100%; background: var(--red); }
+      #s2-dots { position: absolute; right: -120px; top: -120px; width: 520px; height: 520px; border-radius: 50%; border: 2px solid rgba(11, 13, 23, 0.08); }
+      #s2-dots2 { position: absolute; right: -210px; top: -210px; width: 700px; height: 700px; border-radius: 50%; border: 2px solid rgba(11, 13, 23, 0.05); }
+      #s2-eyebrow {
+        position: absolute; left: 88px; top: 104px; display: flex; align-items: center; gap: 14px;
+        font-family: "Oswald", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.2em; color: #4a5265;
+      }
+      #s2-eyebrow span.bar { width: 44px; height: 4px; background: var(--red); }
+      #s2-heading { position: absolute; left: 82px; top: 166px; font-size: 138px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; color: #0b0d17; }
+      #s2-highlight { position: absolute; left: 76px; top: 306px; width: 590px; height: 84px; background: var(--yellow); z-index: 0; transform-origin: 0% 50%; }
+      #s2-heading .front { position: relative; z-index: 1; }
+      #s2-sub { position: absolute; left: 88px; top: 414px; font-size: 38px; font-weight: 500; color: #4d566b; letter-spacing: 0.02em; }
+      #s2-imgwrap {
+        position: absolute; left: 38px; top: 548px; width: 1004px; height: 214px; overflow: hidden;
+        border-radius: 26px; background: #ffffff; box-shadow: 0 26px 64px rgba(11,13,23,0.10);
+        display: flex; align-items: center; justify-content: center;
+      }
+      #s2-img { width: 960px; height: auto; }
+      #s2-chips { position: absolute; left: 88px; top: 856px; display: flex; gap: 20px; }
+      .s2-chip {
+        display: inline-flex; align-items: center; gap: 10px; height: 76px; padding: 0 28px;
+        border-radius: 40px; border: 2px solid rgba(11, 13, 23, 0.14); background: rgba(255,255,255,0.72);
+        font-size: 34px; font-weight: 700; color: #0b0d17; white-space: nowrap;
+      }
+      .s2-chip em { font-style: normal; font-family: "Oswald", sans-serif; font-weight: 700; letter-spacing: 0.03em; }
+      .s2-chip .bullet { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+      .s2-chip.yellow .bullet { background: #e0c800; }
+      .s2-chip.blue .bullet { background: #1c36d8; }
+      #s2-bottom { position: absolute; left: 88px; top: 1052px; font-size: 38px; font-weight: 700; color: #0b0d17; display: flex; align-items: center; gap: 20px; }
+      #s2-bottom .big { font-family: "Oswald", sans-serif; font-size: 96px; font-weight: 700; line-height: 1; color: #0b0d17; }
+      #s2-bottom .pill { background: #0b0d17; color: #fff; padding: 8px 20px; border-radius: 8px; font-size: 32px; font-weight: 600; }
+      #s2-num { position: absolute; right: -30px; bottom: -150px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 560px; line-height: 1; color: rgba(11,13,23,0.045); }
+      #s2-sheen {
+        position: absolute; top: 480px; left: 0; width: 34%; height: 440px;
+        background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-18deg) translateX(-340%);
+      }
+
+      /* ============================================================ SCENE 3 */
+      #s3 { background: #090c14; color: #fff; }
+      #s3-bg {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(90% 60% at 88% 0%, rgba(28, 54, 216, 0.42) 0%, rgba(9, 12, 20, 0) 55%),
+          radial-gradient(80% 50% at 0% 100%, rgba(237, 26, 43, 0.25) 0%, rgba(9, 12, 20, 0) 60%),
+          linear-gradient(180deg, #0b0f1c 0%, #070910 100%);
+      }
+      #s3-marquee { position: absolute; left: -16px; bottom: 20px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 300px; line-height: 1; letter-spacing: 0.02em; color: rgba(255,255,255,0.035); white-space: nowrap; }
+      #s3-eyebrow {
+        position: absolute; left: 84px; top: 94px; display: flex; align-items: center; gap: 14px;
+        font-family: "Oswald", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.2em; color: #b9c2da;
+      }
+      #s3-eyebrow span.bar { width: 44px; height: 4px; background: var(--yellow); }
+      #s3-heading { position: absolute; left: 80px; top: 154px; font-size: 126px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.12; }
+      #s3-heading .y { color: var(--yellow); }
+      #s3-sub { position: absolute; left: 86px; top: 436px; font-size: 38px; font-weight: 500; color: #b3bdd6; letter-spacing: 0.02em; }
+      #s3-window {
+        position: absolute; left: 36px; top: 524px; width: 1008px; height: 534px;
+        border-radius: 28px; overflow: hidden; background: #ffffff;
+        box-shadow: 0 40px 100px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.14);
+      }
+      #s3-img { position: absolute; left: 0; top: 78px; width: 1900px; height: auto; }
+      #s3-gloss { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0.0) 55%, rgba(8,11,20,0.10) 100%); }
+      #s3-badge { position: absolute; right: 64px; top: 92px; display: flex; align-items: center; gap: 12px; font-family: "Oswald", sans-serif; font-size: 34px; font-weight: 600; letter-spacing: 0.12em; color: #dfe5f5; }
+      #s3-badge b { color: var(--yellow); font-weight: 700; }
+      #s3-tags { position: absolute; left: 84px; top: 1100px; display: flex; gap: 18px; }
+      .s3-tag {
+        height: 78px; display: inline-flex; align-items: center; padding: 0 30px; border-radius: 14px;
+        background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+        font-size: 34px; font-weight: 600; color: #f2f5fc; letter-spacing: 0.02em; white-space: nowrap;
+      }
+      .s3-tag em { font-style: normal; color: var(--yellow); font-family: "Oswald", sans-serif; font-weight: 600; margin-right: 8px; }
+      #s3-foot { position: absolute; left: 84px; top: 1224px; right: 84px; display: flex; align-items: center; gap: 18px; font-size: 30px; font-weight: 500; color: #8e9ab6; letter-spacing: 0.04em; }
+      #s3-foot i { flex: 1; height: 1px; background: rgba(255,255,255,0.16); }
+
+      /* ============================================================ SCENE 4 */
+      #s4 { background: var(--yellow); color: #0b0d17; }
+      #s4-stripes { display: none; position: absolute; right: -80px; top: 0; width: 460px; height: 330px; overflow: hidden; }
+      #s4-stripes i { position: absolute; top: -60px; width: 46px; height: 520px; background: #0b0d17; transform: rotate(32deg); }
+      #s4-stripes i:nth-child(1) { right: 40px; background: var(--red); }
+      #s4-stripes i:nth-child(2) { right: 120px; }
+      #s4-stripes i:nth-child(3) { right: 180px; width: 16px; }
+      #s4-eyebrow {
+        position: absolute; left: 84px; top: 92px; display: flex; align-items: center; gap: 14px;
+        font-family: "Oswald", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.2em; color: rgba(11,13,23,0.72);
+      }
+      #s4-eyebrow span.bar { width: 44px; height: 4px; background: #0b0d17; }
+      #s4-scale { position: absolute; left: 70px; top: 142px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 284px; line-height: 0.88; letter-spacing: -0.015em; color: #0b0d17; }
+      #s4-brand { position: absolute; right: 84px; top: 196px; text-align: right; }
+      #s4-brand .cn { font-size: 72px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.1; }
+      #s4-brand .en { font-family: "Oswald", sans-serif; font-size: 42px; font-weight: 600; letter-spacing: 0.22em; margin-top: 8px; color: rgba(11,13,23,0.72); }
+      #s4-brand .sub { display: inline-block; margin-top: 18px; background: #0b0d17; color: var(--yellow); font-size: 30px; font-weight: 700; padding: 8px 20px; border-radius: 8px; letter-spacing: 0.06em; }
+      #s4-rule { position: absolute; left: 84px; top: 468px; width: 912px; height: 3px; background: #0b0d17; transform-origin: 0 50%; }
+      .s4-row { position: absolute; left: 84px; width: 912px; height: 118px; display: flex; align-items: center; gap: 32px; border-bottom: 2px solid rgba(11,13,23,0.18); }
+      .s4-row .label { width: 132px; font-size: 32px; font-weight: 600; color: rgba(11,13,23,0.6); letter-spacing: 0.12em; }
+      .s4-row .value { font-size: 62px; font-weight: 900; letter-spacing: -0.01em; line-height: 1; }
+      .s4-row .value .lite { font-weight: 600; font-size: 44px; margin-left: 10px; color: rgba(11,13,23,0.72); }
+      .s4-row .value .red { color: var(--red); }
+      .s4-row .value .osw { font-family: "Oswald", sans-serif; font-weight: 700; letter-spacing: 0.02em; }
+      #s4-r1 { top: 500px; } #s4-r2 { top: 618px; } #s4-r3 { top: 736px; } #s4-r4 { top: 854px; }
+      #s4-card {
+        position: absolute; left: 54px; top: 1018px; width: 972px; height: 204px; border-radius: 24px;
+        background: #ffffff; overflow: hidden; box-shadow: 0 24px 60px rgba(11,13,23,0.22);
+        display: flex; align-items: center; justify-content: center;
+      }
+      #s4-card img { width: 940px; height: auto; }
+      #s4-sheen {
+        position: absolute; top: -20%; left: 0; width: 34%; height: 140%;
+        background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(254,237,1,0.55) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-18deg) translateX(-340%);
+      }
+
+      /* ============================================================ SCENE 5 */
+      #s5 { background: #060a26; color: #fff; }
+      #s5-bg {
+        position: absolute; inset: 0;
+        background:
+          radial-gradient(100% 70% at 50% 30%, rgba(38, 62, 235, 0.75) 0%, rgba(6, 10, 38, 0) 62%),
+          radial-gradient(70% 44% at 8% 4%, rgba(237, 26, 43, 0.42) 0%, rgba(6, 10, 38, 0) 70%),
+          linear-gradient(180deg, #070c2a 0%, #05081f 100%);
+      }
+      #s5-glow { position: absolute; width: 760px; height: 760px; left: 160px; top: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(80, 110, 255, 0.42) 0%, rgba(80,110,255,0) 68%); }
+      #s5-slash { position: absolute; right: -70px; top: 80px; width: 18px; height: 320px; background: var(--yellow); transform: rotate(32deg); opacity: 0.9; }
+      #s5-slash2 { position: absolute; right: 10px; top: 40px; width: 10px; height: 250px; background: var(--red); transform: rotate(32deg); opacity: 0.9; }
+      #s5-eyebrow { position: absolute; left: 84px; top: 92px; display: flex; align-items: center; gap: 14px; font-family: "Oswald", sans-serif; font-size: 30px; font-weight: 600; letter-spacing: 0.2em; color: #c9d2f2; }
+      #s5-eyebrow span.bar { width: 44px; height: 4px; background: var(--yellow); }
+      #s5-heading { position: absolute; left: 78px; top: 150px; font-size: 148px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+      #s5-heading .y { color: var(--yellow); }
+      #s5-underline { position: absolute; left: 84px; top: 326px; width: 520px; height: 14px; background: var(--yellow); transform-origin: 0 50%; border-radius: 8px; }
+      #s5-card {
+        position: absolute; left: 54px; top: 382px; width: 972px; height: 216px; border-radius: 24px;
+        background: #ffffff; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        display: flex; align-items: center; justify-content: center;
+      }
+      #s5-card img { width: 940px; height: auto; }
+      #s5-sheen {
+        position: absolute; top: -20%; left: 0; width: 34%; height: 140%;
+        background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(254,237,1,0.6) 50%, rgba(255,255,255,0) 100%);
+        transform: skewX(-18deg) translateX(-340%);
+      }
+      #s5-sub { position: absolute; left: 0; top: 644px; width: 1080px; text-align: center; font-size: 46px; font-weight: 700; letter-spacing: 0.02em; color: #ffffff; }
+      #s5-sub .osw { font-family: "Oswald", sans-serif; font-weight: 600; color: var(--yellow); }
+      #s5-pill {
+        position: absolute; left: 158px; top: 742px; width: 764px; height: 104px; border-radius: 60px;
+        background: var(--yellow); color: #0b0d17; display: flex; align-items: center; justify-content: center;
+        font-size: 54px; font-weight: 900; letter-spacing: 0.01em; box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+      }
+      #s5-brand { position: absolute; left: 0; top: 900px; width: 1080px; text-align: center; font-size: 34px; font-weight: 600; color: #cbd4f4; letter-spacing: 0.1em; }
+      #s5-brand em { font-style: normal; font-family: "Oswald", sans-serif; font-weight: 600; letter-spacing: 0.16em; color: #ffffff; }
+      #s5-band { position: absolute; left: 0; top: 1116px; width: 1080px; height: 324px; overflow: hidden; }
+      #s5-band img { width: 1080px; height: 324px; object-fit: cover; }
+      #s5-band-line { position: absolute; left: 0; top: 1112px; width: 1080px; height: 6px; background: var(--yellow); transform-origin: 0 50%; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="16"
+      data-width="1080"
+      data-height="1440"
+    >
+      <audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0" data-duration="16" data-track-index="1" data-volume="1"></audio>
+
+      <!-- ============================== SCENE 1 -->
+      <section id="s1" class="scene clip" data-start="0" data-duration="3.2" data-track-index="0">
+        <div id="s1-bg" data-layout-ignore></div>
+        <div id="s1-grid" data-layout-ignore></div>
+        <div id="s1-glow-red" data-layout-ignore></div>
+        <div id="s1-glow-yellow" data-layout-ignore></div>
+        <div class="speed-line sl1" data-layout-ignore></div>
+        <div class="speed-line sl2" data-layout-ignore></div>
+        <div class="speed-line sl3" data-layout-ignore></div>
+        <div class="speed-line sl4" data-layout-ignore></div>
+        <div class="speed-line sl5" data-layout-ignore></div>
+
+        <div id="s1-top"><span class="dot"></span><span class="en">BBURAGO</span> 比美高 <span class="sep">/</span> 26 赛季</div>
+        <div id="s1-scale-shadow" data-layout-allow-overflow data-layout-ignore>1:43</div>
+        <div id="s1-scale">1:43</div>
+        <div id="s1-title">红牛<span class="rb">RB22</span></div>
+        <div id="s1-sub"><span class="num">#3</span> 维斯塔潘 · 合金赛车模型</div>
+
+        <div id="s1-card">
+          <img id="s1-img" src="assets/img/yellow_promo.png" alt="比美高 1:43 红牛 RB22 维斯塔潘 3 号赛车模型" />
+          <div id="s1-sheen"></div>
+        </div>
+        <div id="s1-foot"><span>26 赛季涂装</span><i></i><b>简装无头盔版</b></div>
+      </section>
+
+      <!-- ============================== SCENE 2 -->
+      <section id="s2" class="scene clip" data-start="3.2" data-duration="3.2" data-track-index="0">
+        <div id="s2-accent" data-layout-ignore></div>
+        <div id="s2-dots" data-layout-ignore></div>
+        <div id="s2-dots2" data-layout-ignore></div>
+        <div id="s2-num" data-layout-allow-overflow data-layout-ignore>3</div>
+
+        <div id="s2-eyebrow"><span class="bar"></span>DETAIL 01 / 前脸</div>
+        <div id="s2-highlight"></div>
+        <div id="s2-heading"><span class="front">先看前脸</span></div>
+        <div id="s2-sub">RB22 的前翼、鼻锥和拉花，都在这</div>
+
+        <div id="s2-imgwrap"><img id="s2-img" src="assets/img/front34.png" alt="红牛 RB22 3 号模型 前 3/4 视角" /></div>
+        <div id="s2-chips">
+          <div class="s2-chip yellow"><span class="bullet"></span><em>ORACLE</em> 涂装</div>
+          <div class="s2-chip"><span class="bullet"></span>Red Bull 红牛</div>
+          <div class="s2-chip blue"><span class="bullet"></span><em>Mobil 1</em> 标识</div>
+        </div>
+        <div id="s2-bottom"><span class="big">1:43</span><span class="pill">合金摆件</span><span>维斯塔潘 #3</span></div>
+        <div id="s2-sheen" data-layout-ignore></div>
+        <div class="wipe" id="s2-wipe" data-layout-ignore style="background:#e10600"></div>
+      </section>
+
+      <!-- ============================== SCENE 3 -->
+      <section id="s3" class="scene clip" data-start="6.4" data-duration="3.2" data-track-index="0">
+        <div id="s3-bg" data-layout-ignore></div>
+        <div id="s3-marquee" data-layout-allow-overflow data-layout-ignore>RB22 · ORACLE RED BULL RACING</div>
+        <div id="s3-eyebrow"><span class="bar"></span>DETAIL 02 / 车尾</div>
+        <div id="s3-heading">转过来，<span class="y">看车尾</span></div>
+        <div id="s3-sub">从尾翼到侧箱，拉近一点更有看头</div>
+        <div id="s3-badge"><b>3</b> VERSTAPPEN</div>
+
+        <div id="s3-window">
+          <img id="s3-img" src="assets/img/rear34.png" alt="红牛 RB22 3 号模型 后 3/4 视角" />
+          <div id="s3-gloss"></div>
+        </div>
+        <div id="s3-tags">
+          <div class="s3-tag"><em>01</em>ORACLE 尾翼</div>
+          <div class="s3-tag"><em>02</em>Mobil 1 侧箱</div>
+          <div class="s3-tag"><em>03</em>红色公牛涂装</div>
+        </div>
+        <div id="s3-foot"><span>BBURAGO 1:43</span><i></i><span>简装无头盔版</span></div>
+        <div class="wipe" id="s3-wipe" data-layout-ignore style="background:#feed01"></div>
+      </section>
+
+      <!-- ============================== SCENE 4 -->
+      <section id="s4" class="scene clip" data-start="9.6" data-duration="3.2" data-track-index="0">
+        <div id="s4-stripes" data-layout-ignore><i></i><i></i><i></i></div>
+        <div id="s4-eyebrow"><span class="bar"></span>SPEC / 一眼看懂</div>
+        <div id="s4-scale">1:43</div>
+        <div id="s4-brand">
+          <div class="cn">比美高</div>
+          <div class="en">BBURAGO</div>
+          <div class="sub">合金摆件</div>
+        </div>
+        <div id="s4-rule"></div>
+        <div class="s4-row" id="s4-r1"><div class="label">品牌</div><div class="value">比美高 <span class="lite osw">Bburago</span></div></div>
+        <div class="s4-row" id="s4-r2"><div class="label">车手</div><div class="value">维斯塔潘 <span class="red osw">#3</span></div></div>
+        <div class="s4-row" id="s4-r3"><div class="label">版本</div><div class="value">简装无头盔版</div></div>
+        <div class="s4-row" id="s4-r4"><div class="label">赛季</div><div class="value"><span class="osw">26</span> 赛季 · <span class="osw">RB22</span></div></div>
+        <div id="s4-card">
+          <img src="assets/img/front34.png" alt="红牛 RB22 1:43 模型" />
+          <div id="s4-sheen"></div>
+        </div>
+        <div class="wipe" id="s4-wipe" data-layout-ignore style="background:#0b0d17"></div>
+      </section>
+
+      <!-- ============================== SCENE 5 -->
+      <section id="s5" class="scene clip" data-start="12.8" data-duration="3.2" data-track-index="0">
+        <div id="s5-bg" data-layout-ignore></div>
+        <div id="s5-glow" data-layout-ignore></div>
+        <div id="s5-slash" data-layout-ignore></div>
+        <div id="s5-slash2" data-layout-ignore></div>
+        <div id="s5-eyebrow"><span class="bar"></span>BBURAGO · 1:43 · RB22</div>
+        <div id="s5-heading">桌面<span class="y">新搭子</span></div>
+        <div id="s5-underline"></div>
+        <div id="s5-card">
+          <img id="s5-img" src="assets/img/front34.png" alt="红牛 RB22 1:43 合金摆件" />
+          <div id="s5-sheen"></div>
+        </div>
+        <div id="s5-sub"><span class="osw">1:43</span> 红牛 RB22 · 维斯塔潘 <span class="osw">#3</span></div>
+        <div id="s5-pill">放桌面，还是展示柜？</div>
+        <div id="s5-brand"><em>BBURAGO</em> 比美高 · 26 赛季 · 简装无头盔版</div>
+        <div id="s5-band-line"></div>
+        <div id="s5-band"><img src="assets/img/sponsor.png" alt="ORACLE Red Bull Racing 1:43" /></div>
+        <div class="wipe" id="s5-wipe" data-layout-ignore style="background:#e10600"></div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+      /* ---------------- SCENE 1 : 0.0 – 3.2 ---------------- */
+      tl.fromTo("#s1-glow-red", { scale: 0.92, opacity: 0.55 }, { scale: 1.12, opacity: 0.95, duration: 3.2, ease: "sine.inOut" }, 0);
+      tl.fromTo("#s1-glow-yellow", { scale: 0.9, opacity: 0.6 }, { scale: 1.15, opacity: 1, duration: 3.2, ease: "sine.inOut" }, 0);
+      tl.fromTo(".sl1", { x: 0 }, { x: 1500, duration: 1.1, ease: "power2.out" }, 0.05);
+      tl.fromTo(".sl2", { x: 0 }, { x: 1450, duration: 0.9, ease: "power2.out" }, 0.28);
+      tl.fromTo(".sl3", { x: 0 }, { x: 1700, duration: 1.0, ease: "power2.out" }, 0.55);
+      tl.fromTo(".sl4", { x: 0 }, { x: 1500, duration: 1.2, ease: "power2.out" }, 1.1);
+      tl.fromTo(".sl5", { x: 0 }, { x: 1800, duration: 1.1, ease: "power2.out" }, 1.55);
+
+      tl.fromTo("#s1-top", { y: -14, opacity: 0.75 }, { y: 0, opacity: 1, duration: 0.35 }, 0);
+      tl.fromTo("#s1-scale-shadow", { x: 38, y: 20, opacity: 0.9 }, { x: 0, y: 0, opacity: 0.85, duration: 0.55, ease: "power4.out" }, 0.02);
+      tl.fromTo("#s1-scale", { y: 40, opacity: 1, skewX: -4 }, { y: 0, opacity: 1, skewX: 0, duration: 0.55, ease: "power4.out" }, 0);
+      tl.fromTo("#s1-title", { y: 34, opacity: 1 }, { y: 0, opacity: 1, duration: 0.52, ease: "power4.out" }, 0.04);
+      tl.fromTo("#s1-sub", { y: 20, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.42 }, 0.1);
+      tl.fromTo("#s1-card", { y: 52, scale: 1.045, opacity: 0.95, rotate: 1.0 }, { y: 0, scale: 1, opacity: 1, rotate: 0, duration: 0.7, ease: "power4.out" }, 0.06);
+      tl.fromTo("#s1-foot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4 }, 0.55);
+      tl.fromTo("#s1-sheen", { x: 0 }, { x: 3600, duration: 1.0, ease: "power2.inOut" }, 1.3);
+
+      /* ---------------- SCENE 2 : 3.2 – 6.4 ---------------- */
+      tl.fromTo("#s2-wipe", { xPercent: 0 }, { xPercent: 132, duration: 0.52, ease: "power4.inOut" }, 3.2);
+      tl.fromTo("#s2-eyebrow", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 3.34);
+      tl.fromTo("#s2-highlight", { scaleX: 0 }, { scaleX: 1, duration: 0.42, ease: "power3.out" }, 3.36);
+      tl.fromTo("#s2-heading", { y: 60, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 3.34);
+      tl.fromTo("#s2-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 3.44);
+      tl.fromTo("#s2-imgwrap", { y: 70, opacity: 0.1 }, { y: 0, opacity: 1, duration: 0.62, ease: "power4.out" }, 3.38);
+      tl.fromTo("#s2-img", { scale: 1 }, { scale: 1.06, duration: 2.9, ease: "sine.inOut" }, 3.52);
+      tl.fromTo(".s2-chip", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08 }, 3.72);
+      tl.fromTo("#s2-bottom", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 3.92);
+      tl.fromTo("#s2-sheen", { x: 0 }, { x: 3600, duration: 0.95, ease: "power2.inOut" }, 4.85);
+
+      /* ---------------- SCENE 3 : 6.4 – 9.6 ---------------- */
+      tl.fromTo("#s3-wipe", { xPercent: 0 }, { xPercent: 132, duration: 0.52, ease: "power4.inOut" }, 6.4);
+      tl.fromTo("#s3-eyebrow", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 6.54);
+      tl.fromTo("#s3-heading", { y: 56, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 6.52);
+      tl.fromTo("#s3-sub", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 6.68);
+      tl.fromTo("#s3-badge", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45 }, 6.7);
+      tl.fromTo("#s3-window", { y: 50, opacity: 0.1 }, { y: 0, opacity: 1, duration: 0.58, ease: "power4.out" }, 6.48);
+      tl.fromTo("#s3-img", { x: 0 }, { x: -880, duration: 2.94, ease: "sine.inOut" }, 6.52);
+      tl.fromTo(".s3-tag", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.09 }, 6.86);
+      tl.fromTo("#s3-foot", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.0);
+      tl.fromTo("#s3-marquee", { x: 0 }, { x: -240, duration: 3.2, ease: "none" }, 6.4);
+
+      /* ---------------- SCENE 4 : 9.6 – 12.8 ---------------- */
+      tl.fromTo("#s4-wipe", { xPercent: 0 }, { xPercent: 132, duration: 0.52, ease: "power4.inOut" }, 9.6);
+      tl.fromTo("#s4-eyebrow", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 9.74);
+      tl.fromTo("#s4-scale", { y: 70, opacity: 0.2 }, { y: 0, opacity: 1, duration: 0.58, ease: "power4.out" }, 9.66);
+      tl.fromTo("#s4-brand", { x: 44, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5 }, 9.72);
+      tl.fromTo("#s4-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 9.74);
+      tl.fromTo(".s4-row", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.09 }, 9.84);
+      tl.fromTo("#s4-card", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power4.out" }, 10.05);
+      tl.fromTo("#s4-sheen", { x: 0 }, { x: 3500, duration: 0.9, ease: "power2.inOut" }, 10.8);
+
+      /* ---------------- SCENE 5 : 12.8 – 16.0 ---------------- */
+      tl.fromTo("#s5-wipe", { xPercent: 0 }, { xPercent: 132, duration: 0.52, ease: "power4.inOut" }, 12.8);
+      tl.fromTo("#s5-glow", { scale: 0.9, opacity: 0.5 }, { scale: 1.08, opacity: 0.9, duration: 3.1, ease: "sine.inOut" }, 12.85);
+      tl.fromTo("#s5-eyebrow", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 12.96);
+      tl.fromTo("#s5-heading", { y: 58, opacity: 0.25 }, { y: 0, opacity: 1, duration: 0.56, ease: "power4.out" }, 12.94);
+      tl.fromTo("#s5-underline", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out" }, 13.1);
+      tl.fromTo("#s5-card", { y: 70, scale: 0.94, opacity: 0.15 }, { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power4.out" }, 12.98);
+      tl.fromTo("#s5-sub", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 13.24);
+      tl.fromTo("#s5-pill", { scale: 0.82, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.48, ease: "back.out(1.7)" }, 13.34);
+      tl.fromTo("#s5-brand", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 13.1);
+      tl.fromTo("#s5-band-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 12.92);
+      tl.fromTo("#s5-band", { y: 120, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.65, ease: "power4.out" }, 12.88);
+      tl.fromTo("#s5-sheen", { x: 0 }, { x: 3500, duration: 0.9, ease: "power2.inOut" }, 13.7);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
